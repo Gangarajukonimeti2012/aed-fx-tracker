@@ -1,0 +1,7 @@
+aed_fx:
+  target: prod
+  outputs:
+    prod:
+      type: duckdb
+      path: "{{ env_var('DUCKDB_PATH', '../data/aed.duckdb') }}"
+      threads: 1

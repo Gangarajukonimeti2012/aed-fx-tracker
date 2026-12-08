@@ -1,0 +1,13 @@
+.venv/
+.env
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+data/
+site/
+dbt/target/
+dbt/logs/
+dbt/.user.yml
+logs/
+.claude/
+.DS_Store

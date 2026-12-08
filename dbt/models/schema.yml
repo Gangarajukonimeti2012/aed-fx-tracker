@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: stg_fx_rates
+    description: Cleaned daily rates for 1 AED.
+    columns:
+      - name: rate_key
+        data_tests: [not_null, unique]
+      - name: currency
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["USD", "INR", "EUR", "GBP"]
+      - name: rate
+        data_tests:
+          - not_null
+          - accepted_range:
+              arguments:
+                min_value: 0.05
+                max_value: 60
+
+  - name: fct_daily_rates
+    description: Daily rate with 7 and 30 day moving averages and daily percentage change.
+    columns:
+      - name: rate_key
+        data_tests: [not_null, unique]
+      - name: avg_7d
+        data_tests: [not_null]
+      - name: avg_30d
+        data_tests: [not_null]
+      - name: daily_change_pct
+        data_tests:
+          - accepted_range:
+              arguments:
+                min_value: -10
+                max_value: 10
+
+  - name: fct_monthly_summary
+    description: Monthly average, low, high and change per currency.
+    columns:
+      - name: month_key
+        data_tests: [not_null, unique]
