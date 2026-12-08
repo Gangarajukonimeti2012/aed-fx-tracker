@@ -1,5 +1,5 @@
 name: aed_fx
-version: "1.0.0"
+version: "1.0.1"
 profile: aed_fx
 model-paths: ["models"]
 test-paths: ["tests"]
