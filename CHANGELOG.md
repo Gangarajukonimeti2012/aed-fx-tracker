@@ -2,6 +2,14 @@
 
 Versions follow MAJOR.MINOR.PATCH.
 
+## [1.1.0]
+### Added
+- Streamlit dashboard (`streamlit_app.py`) with `make app`
+
+## [1.0.1]
+### Changed
+- Updated GitHub Actions to versions that run on Node.js 24
+
 ## [1.0.0]
 ### Added
 - Two-year AED rate ingestion for USD, INR, EUR and GBP
