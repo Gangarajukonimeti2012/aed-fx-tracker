@@ -46,3 +46,5 @@ open site/index.html
 - **No database in Git:** it can always be rebuilt from the source.
 - **USD is a data check:** the dirham is pegged, so a moving USD rate means something is wrong.
 - **Mid-market rates:** these are reference rates, not what a bank or exchange house will quote.
+
+I am going to watch Avengers: Doomsday.
