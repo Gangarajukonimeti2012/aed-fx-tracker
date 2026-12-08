@@ -19,15 +19,50 @@ flowchart LR
 
 ## Run it locally
 
-Needs Python 3.12.
+You need Git, Python 3.12, `make` and an internet connection (rates are downloaded
+from the Frankfurter API, no API key needed). The commands below are for macOS and Linux.
 
-```bash
-python3.12 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-make lint test pipeline
-open site/index.html
-```
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/Gangarajukonimeti2012/aed-fx-tracker.git
+   cd aed-fx-tracker
+   ```
+
+2. Create and activate a virtual environment:
+
+   ```bash
+   python3.12 -m venv .venv
+   source .venv/bin/activate
+   ```
+
+3. Install the dependencies:
+
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+4. Check the code and run the unit tests:
+
+   ```bash
+   make lint test
+   ```
+
+5. Run the pipeline. This downloads the rates, builds and tests the dbt models,
+   and writes the dashboard:
+
+   ```bash
+   make pipeline
+   ```
+
+6. Open the dashboard (on Linux, use `xdg-open` instead of `open`):
+
+   ```bash
+   open site/index.html
+   ```
+
+The database is saved to `data/aed.duckdb`. To store it somewhere else, set the
+`DUCKDB_PATH` environment variable to an absolute path.
 
 ## What is in the repo
 
